@@ -1,0 +1,109 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>图片压缩工具</title>
+  <meta name="description" content="支持 JPG/PNG/WebP 的在线图片压缩与批量下载" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <p class="chip">GREEN FLOW</p>
+      <h1>图片压缩工具</h1>
+      <p class="subtitle">支持 JPG / PNG / WebP，多图批量压缩，保留清晰预览与体积对比。</p>
+    </header>
+
+    <section class="panel uploader" id="dropZone">
+      <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden />
+      <div class="drop-hint">
+        <p class="title">拖放图片到这里</p>
+        <p class="desc">或点击按钮选择文件，单次最多 30 张。</p>
+        <button id="chooseBtn" class="btn secondary" type="button">选择图片</button>
+      </div>
+    </section>
+
+    <section class="panel controls">
+      <div class="control-row">
+        <label for="qualityPreset">压缩质量</label>
+        <select id="qualityPreset">
+          <option value="high">高（约 85%）</option>
+          <option value="medium" selected>中（约 65%）</option>
+          <option value="low">低（约 45%）</option>
+          <option value="custom">自定义</option>
+        </select>
+      </div>
+
+      <div class="control-row" id="customQualityWrap" hidden>
+        <label for="qualityCustom">自定义质量（1-100）</label>
+        <input id="qualityCustom" type="range" min="1" max="100" value="70" />
+        <span id="qualityValue">70%</span>
+      </div>
+
+      <div class="actions">
+        <button id="compressBtn" class="btn primary" type="button">开始压缩</button>
+        <button id="downloadAllBtn" class="btn" type="button" disabled>批量下载 ZIP</button>
+      </div>
+      <p id="status" class="status"></p>
+    </section>
+
+    <section id="resultSection" class="result-grid"></section>
+  </main>
+
+  <template id="cardTemplate">
+    <article class="card">
+      <h3 class="name"></h3>
+      <div class="preview-grid">
+        <div>
+          <p class="label">原图</p>
+          <img class="original-preview" alt="原图预览" title="点击放大" />
+          <p class="meta original-meta"></p>
+        </div>
+        <div>
+          <p class="label">压缩后</p>
+          <img class="compressed-preview" alt="压缩后预览" title="点击放大" />
+          <p class="meta compressed-meta"></p>
+        </div>
+      </div>
+      <p class="saving"></p>
+      <div class="card-actions">
+        <button class="btn preview-btn" type="button">预览对比</button>
+        <a class="btn download-link" download>下载此图</a>
+      </div>
+    </article>
+  </template>
+
+  <div id="previewModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="图片对比预览">
+    <div class="modal-box">
+      <button id="closeModalBtn" class="modal-close" type="button" aria-label="关闭预览">×</button>
+      <h2 id="modalTitle">图片对比预览</h2>
+      <div class="modal-grid">
+        <div>
+          <p class="label">原图</p>
+          <img id="modalOriginal" alt="原图大图预览" title="点击再放大" />
+          <p id="modalOriginalMeta" class="meta"></p>
+        </div>
+        <div>
+          <p class="label">压缩后</p>
+          <img id="modalCompressed" alt="压缩后大图预览" title="点击再放大" />
+          <p id="modalCompressedMeta" class="meta"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="zoomModal" class="zoom-modal hidden" role="dialog" aria-modal="true" aria-label="大图查看">
+    <button id="zoomPrevBtn" class="zoom-nav left" type="button" aria-label="上一张">‹</button>
+    <button id="zoomNextBtn" class="zoom-nav right" type="button" aria-label="下一张">›</button>
+    <button id="closeZoomBtn" class="zoom-close" type="button" aria-label="关闭大图">×</button>
+    <img id="zoomImage" alt="大图" />
+    <div id="zoomIndicator" class="zoom-indicator"></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
